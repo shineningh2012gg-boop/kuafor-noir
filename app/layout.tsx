@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Maison Noir | Hair Atelier",
-  description: "Saçınıza özel dokunuşlar. Kesim, renklendirme ve bakım deneyimi.",
+  title: "KUAFOR NOIR | Hair Atelier",
+  description: "KUAFOR NOIR. Saç kesimi, renklendirme, bakım ve online randevu.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
