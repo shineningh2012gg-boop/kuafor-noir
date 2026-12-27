@@ -1,4 +1,5 @@
 "use client";
+import BookingModal from "./booking-modal";
 
 import { useState } from "react";
 
@@ -71,7 +72,7 @@ export default function Home() {
         <div className="footer-bottom"><a className="brand footer-brand" href="#"><span className="brand-mark">N.</span><span>MAISON <b>NOIR</b><small>HAIR ATELIER</small></span></a><span>© 2026 KUAFOR NOIR. ALL RIGHTS RESERVED.</span><span>POWERED BY EBABİL PRODUCTIONS ✳</span></div>
       </footer>
 
-      {bookingOpen && <div className="modal-backdrop" onClick={() => setBookingOpen(false)}><div className="booking-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setBookingOpen(false)}>×</button>{sent ? <><p className="eyebrow">TEŞEKKÜRLER</p><h2>Talebiniz<br /><em>alındı.</em></h2><p>Bu demo tasarımda form gönderimi örnek olarak gösterilir. Gerçek randevu kaydı sonraki aşamada bağlanacak.</p><button className="primary-btn" onClick={() => { setBookingOpen(false); setSent(false); }}>KAPAT</button></> : <><p className="eyebrow">KUAFOR NOIR · RANDEVU</p><h2>Kendinize<br /><em>bir zaman ayırın.</em></h2><form onSubmit={(e) => { e.preventDefault(); setSent(true); }}><label>ADINIZ<input required placeholder="Adınız Soyadınız" /></label><label>TELEFON<input required type="tel" placeholder="05__ ___ __ __" /></label><label>HİZMET<select defaultValue=""><option value="" disabled>Hizmet seçin</option>{services.map(s => <option key={s.no}>{s.title}</option>)}</select></label><label>TERCİH EDİLEN TARİH<input required type="date" /></label><button className="primary-btn" type="submit">RANDEVU TALEBİ GÖNDER ↗</button></form></>}</div></div>}
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </main>
   );
 }
