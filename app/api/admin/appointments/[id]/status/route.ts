@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { notifyAppointmentCustomer } from '@/lib/push';
 
 
 export const runtime = 'nodejs';
@@ -39,11 +40,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
   const { error: updateError } = await supabase.from('appointments').update({ status: body.status }).eq('id', id);
   if (updateError) return NextResponse.json({ error: 'Randevu durumu güncellenemedi.' }, { status: 500 });
 
-  try {
-    await Promise.resolve();
-  } catch (notificationError) {
-    console.error('Could not notify appointment customer:', notificationError);
-  }
+  try { await notifyAppointmentCustomer(id, body.status as 'confirmed' | 'rejected' | 'cancelled' | 'completed'); }
+  catch (notificationError) { console.error('Customer push notification failed:', notificationError); }
 
   return NextResponse.json({ ok: true });
 }
