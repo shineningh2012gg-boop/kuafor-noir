@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { randomBytes, createHash } from 'node:crypto';
+import { notifyBusinessOwnersForAppointment } from '@/lib/push';
 
 
 export const runtime = 'nodejs';
