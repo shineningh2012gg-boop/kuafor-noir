@@ -19,7 +19,7 @@ export default function Home() {
     <main>
       <div className="announcement">KENDİNİZE AYIRDIĞINIZ ZAMANIN EN GÜZEL HALİ <span>✳</span> RANDEVULAR AÇIK</div>
       <header className="header">
-        <a className="brand" href="#"><span className="brand-mark">N.</span><span>MAISON <b>NOIR</b><small>HAIR ATELIER</small></span></a>
+        <a className="brand" href="#"><span className="brand-mark">N.</span><span>KUAFOR <b>NOIR</b><small>HAIR ATELIER</small></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menüyü aç">☰</button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <a href="#about" onClick={() => setMenuOpen(false)}>Hakkımızda</a>
