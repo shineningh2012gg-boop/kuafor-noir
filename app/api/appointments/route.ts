@@ -23,9 +23,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Tarih veya hizmet seçimi geçersiz.' }, { status: 400 });
   }
 
-  const [{ data: business, error: businessError }, { data: service, error: serviceError }, { data, error }] = await Promise.all([
-    supabase.from('businesses').select('opening_hours').eq('slug', businessSlug).eq('is_published', true).maybeSingle(),
-    supabase.from('services').select('duration_minutes').eq('id', serviceId).eq('is_active', true).maybeSingle(),
+  const { data: business, error: businessError } = await supabase.from('businesses')
+    .select('id,opening_hours').eq('slug', businessSlug).eq('is_published', true).maybeSingle();
+  if (businessError || !business) return NextResponse.json({ error: 'İşletme bulunamadı veya yayında değil.' }, { status: 404 });
+  const [{ data: service, error: serviceError }, { data, error }] = await Promise.all([
+    supabase.from('services').select('duration_minutes').eq('id', serviceId).eq('business_id', business.id).eq('is_active', true).maybeSingle(),
     supabase.rpc('get_public_available_slots', { p_date: date, p_service_id: serviceId, p_business_slug: businessSlug }),
   ]);
   if (businessError || serviceError || error || !business || !service) {
