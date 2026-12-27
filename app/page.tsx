@@ -61,7 +61,7 @@ export default function Home() {
 
       <section className="intro section" id="about">
         <div className="section-kicker">01 — BİZ KİMİZ?</div>
-        <div className="intro-content"><h2>Güzellik bir kalıp değil,<br /><em>bir ifade biçimi.</em></h2><div><p>Kuafor Noir’da her saç, kendine ait bir hikâye taşır. Biz o hikâyeyi dinler; uzmanlığımızı, yaratıcılığımızı ve özenimizi bir araya getiririz.</p><a className="text-link dark-link" href="#contact">BİZİ TANIYIN ↗</a></div></div>
+        <div className="intro-content"><h2>Güzellik bir kalıp değil,<br /><em>bir ifade biçimi.</em></h2><div><p>{business?.description || "Kuafor Noir’da her saç, kendine ait bir hikâye taşır. Biz o hikâyeyi dinler; uzmanlığımızı, yaratıcılığımızı ve özenimizi bir araya getiririz."}</p><a className="text-link dark-link" href="#contact">BİZİ TANIYIN ↗</a></div></div>
       </section>
 
       <section className="services section" id="services">
