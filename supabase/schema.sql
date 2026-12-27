@@ -162,3 +162,18 @@ create policy "members manage reviews" on public.customer_reviews
 --    for writes; public image delivery can use signed URLs or a public read policy.
 -- 4. Public appointment inserts must use a server-side endpoint with validation,
 --    rate limiting and transactional overlap prevention. Do not add an anon INSERT policy.
+
+-- Web push subscriptions for business owners and customers.
+create table if not exists public.push_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references public.businesses(id) on delete cascade,
+  appointment_id uuid references public.appointments(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
+  role text not null check (role in ('owner','customer')),
+  endpoint text not null,
+  p256dh text not null,
+  auth text not null,
+  subscription_key text not null unique,
+  updated_at timestamptz not null default now()
+);
+alter table public.push_subscriptions enable row level security;
