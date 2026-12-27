@@ -79,7 +79,7 @@ export default function Home() {
 
       <footer id="contact">
         <div className="footer-main"><div><div className="section-kicker">04 — BİZE ULAŞIN</div><h2>Biraz <em>kendinize</em><br />zaman ayırın.</h2><button className="primary-btn" onClick={() => setBookingOpen(true)}>RANDEVU AL <span>↗</span></button></div><div className="footer-info"><div><span>ADRES</span><p>{business?.address || "Adres bilgisi yakında eklenecek"}<br />Türkiye</p></div><div><span>ÇALIŞMA SAATLERİ</span><p>{business?.opening_hours ? Object.entries(business.opening_hours).filter(([,v])=>v!=="closed").slice(0,6).map(([day,v])=>`${["","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"][Number(day)]}: ${v}`).join(" · ") : "Çalışma saatleri yakında eklenecek"}</p></div><div><span>İLETİŞİM</span><p>{business?.phone || "Telefon bilgisi yakında eklenecek"}<br />hello@kuafornoir.com</p></div></div></div>
-        <div className="footer-bottom"><a className="brand footer-brand" href="#"><span className="brand-mark">N.</span><span>MAISON <b>NOIR</b><small>HAIR ATELIER</small></span></a><span>© 2026 KUAFOR NOIR. ALL RIGHTS RESERVED.</span><span>POWERED BY EBABİL PRODUCTIONS ✳</span></div>
+        <div className="footer-bottom"><a className="brand footer-brand" href="#"><span className="brand-mark">N.</span><span>KUAFOR <b>NOIR</b><small>HAIR ATELIER</small></span></a><span>© 2026 KUAFOR NOIR. ALL RIGHTS RESERVED.</span><span>POWERED BY EBABİL PRODUCTIONS ✳</span></div>
       </footer>
 
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
