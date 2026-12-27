@@ -264,3 +264,39 @@ begin
   return jsonb_build_object('id',v_appointment_id,'status','pending');
 end;
 $$;
+
+
+-- Private appointment lookup and customer cancellation by one-time tracking token.
+create or replace function public.get_public_appointment_by_token(p_token_hash text)
+returns table(service_name text, starts_at timestamptz, duration_minutes integer, status text, business_name text, business_address text, business_phone text)
+language sql
+security definer
+set search_path = public
+as $$
+  select a.service_name,a.starts_at,a.duration_minutes,a.status,b.name,b.address,b.phone
+  from public.appointments a join public.businesses b on b.id=a.business_id
+  where a.notification_token_hash=p_token_hash and p_token_hash ~ '^[0-9a-f]{64}$'
+  limit 1;
+$$;
+
+create or replace function public.cancel_public_appointment_by_token(p_token_hash text)
+returns table(id uuid)
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  return query update public.appointments a
+    set status='cancelled'
+    where a.notification_token_hash=p_token_hash
+      and p_token_hash ~ '^[0-9a-f]{64}$'
+      and a.status in ('pending','confirmed')
+      and a.starts_at > now()
+    returning a.id;
+end;
+$$;
+
+revoke all on function public.get_public_appointment_by_token(text) from public;
+revoke all on function public.cancel_public_appointment_by_token(text) from public;
+grant execute on function public.get_public_appointment_by_token(text) to anon,authenticated;
+grant execute on function public.cancel_public_appointment_by_token(text) to anon,authenticated;
