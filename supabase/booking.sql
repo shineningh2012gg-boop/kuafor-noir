@@ -19,7 +19,7 @@ drop function if exists public.get_public_available_slots(date, uuid, text);
 drop function if exists public.create_public_appointment(text, text, uuid, timestamptz, text, text);
 
 create or replace function public.get_public_available_slots(
-  p_date date, p_service_id uuid, p_business_slug text default 'noir-barber'
+  p_date date, p_service_id uuid, p_business_slug text default 'kuafor-noir'
 )
 returns table(slot_start time)
 language plpgsql
@@ -64,7 +64,7 @@ $$;
 
 create or replace function public.create_public_appointment(
   p_customer_name text,p_customer_phone text,p_service_id uuid,p_starts_at timestamptz,
-  p_notification_token_hash text,p_business_slug text default 'noir-barber'
+  p_notification_token_hash text,p_business_slug text default 'kuafor-noir'
 )
 returns jsonb
 language plpgsql
@@ -168,7 +168,7 @@ create index if not exists maintenance_tasks_business_created_idx
 
 -- Latest opening-hour and lunch-break slot validation.
 create or replace function public.get_public_available_slots(
-  p_date date, p_service_id uuid, p_business_slug text default 'noir-barber'
+  p_date date, p_service_id uuid, p_business_slug text default 'kuafor-noir'
 )
 returns table(slot_start time)
 language plpgsql
@@ -211,7 +211,7 @@ $$;
 
 create or replace function public.create_public_appointment(
   p_customer_name text,p_customer_phone text,p_service_id uuid,p_starts_at timestamptz,
-  p_notification_token_hash text,p_business_slug text default 'noir-barber'
+  p_notification_token_hash text,p_business_slug text default 'kuafor-noir'
 )
 returns jsonb
 language plpgsql
