@@ -90,8 +90,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: safeMessage }, { status: 409 });
   }
   const appointment = (Array.isArray(data) ? data[0] : data) as { id?: string } | null;
+  if (appointment?.id) {
+    try { await notifyBusinessOwnersForAppointment(appointment.id); }
+    catch (notificationError) { console.error('Owner push notification failed:', notificationError); }
+  }
   return NextResponse.json(
-    { ok: true, appointment: data, notificationToken, trackingCode },
+    { ok: true, appointment: data, notificationToken, trackingCode, appointmentId: appointment?.id },
     { status: 201 }
   );
 }
