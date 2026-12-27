@@ -86,7 +86,7 @@ export async function notifyBusinessOwnersForAppointment(appointmentId: string) 
     (data || []) as PushSubscriptionRow[],
     'Yeni randevu!',
     'NOIR BARBER sistemine yeni bir randevu geldi.',
-    business?.slug ? `/admin/${business.slug}` : '/admin'
+    '/admin'
   );
 }
 
