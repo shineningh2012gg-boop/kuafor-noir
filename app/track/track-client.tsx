@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type TrackedAppointment = {
   serviceName: string;
@@ -27,16 +27,17 @@ export default function TrackClient({ initialCode = '' }: { initialCode?: string
   const [busy, setBusy] = useState(false);
   const [cancelBusy, setCancelBusy] = useState(false);
 
+  useEffect(() => { const value = new URLSearchParams(window.location.search).get('code'); if (value) { setCode(value); void lookupCode(value); } }, []);
+
+  async function lookupCode(value: string) { setBusy(true); setError(''); try { const response = await fetch('/api/appointments/track?code=' + encodeURIComponent(value), { cache: 'no-store' }); const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Randevu bulunamadı.'); setAppointment(result.appointment); } catch (cause) { setError(cause instanceof Error ? cause.message : 'Takip bilgisi alınamadı.'); } finally { setBusy(false); } }
+
   async function lookup(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError('');
     setAppointment(null);
     try {
-      const response = await fetch('/api/appointments/track?code=' + encodeURIComponent(code), { cache: 'no-store' });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Randevu bulunamadı.');
-      setAppointment(result.appointment);
+      await lookupCode(code);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Takip bilgisi alınamadı.');
     } finally {
@@ -70,7 +71,7 @@ export default function TrackClient({ initialCode = '' }: { initialCode?: string
     <main className="track-page">
       <a className="admin-back" href="/">← KUAFOR NOIR</a>
       <section className="track-card">
-        <div className="eyebrow dark-eyebrow">NOIR / APPOINTMENT TRACKING</div>
+        <div className="eyebrow dark-eyebrow">KUAFOR NOIR / RANDEVU TAKİBİ</div>
         <h1>Randevunu takip et</h1>
         <p>Randevu oluştururken aldığın özel takip kodunu gir.</p>
         <form onSubmit={lookup} className="track-form">
@@ -78,7 +79,7 @@ export default function TrackClient({ initialCode = '' }: { initialCode?: string
             <input
               value={code}
               onChange={event => setCode(event.target.value.toUpperCase())}
-              placeholder="NOIR-XXXXXX-XXXXXX-XXXXXX-XXXXXX"
+              placeholder="NOIR-XXXXXX-XXXXXX-XXXXXX"
               autoComplete="off"
               required
             />
